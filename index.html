@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report Text Explorer: Discover the World Around Us</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary-green: #16a34a;
+      --dark-green: #15803d;
+      --primary-blue: #0284c7;
+      --dark-blue: #1e3a8a;
+      --soft-bg: #f0fdf4;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%);
+      min-height: 100vh;
+      color: #1e293b;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .fw-extrabold {
+      font-weight: 800;
+    }
+
+    .x-small {
+      font-size: 0.72rem;
+    }
+
+    .text-primary-dark {
+      color: var(--dark-blue);
+    }
+
+    /* Gradients */
+    .bg-nature-gradient {
+      background: linear-gradient(135deg, #15803d 0%, #0284c7 100%);
+    }
+
+    .bg-gradient-nature {
+      background: linear-gradient(90deg, #16a34a, #0ea5e9);
+    }
+
+    .bg-light-green {
+      background-color: #f0fdf4;
+    }
+
+    .bg-light-blue {
+      background-color: #f0f9ff;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      background: linear-gradient(135deg, #15803d 0%, #0d9488 50%, #0284c7 100%);
+      border: 4px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .text-shadow {
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .text-white-90 {
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .text-white-80 {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Pulse Button */
+    .pulse-btn {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pulse-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2) !important;
+    }
+
+    /* Section Transitions */
+    .page-section {
+      display: none;
+      animation: fadeIn 0.4s ease-in-out;
+    }
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in-up {
+      transition: transform 0.25s ease;
+    }
+    .fade-in-up:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Step Dots */
+    .step-dot {
+      font-weight: 600;
+      opacity: 0.5;
+    }
+    .step-dot.active {
+      opacity: 1;
+      color: #15803d;
+      font-weight: 800;
+    }
+
+    /* Topic Selector Buttons */
+    .btn-topic {
+      background-color: #ffffff;
+      border: 2px solid #cbd5e1;
+      color: #334155;
+      font-weight: 700;
+      border-radius: 50px;
+      padding: 0.5rem 1.2rem;
+      transition: all 0.2s ease;
+    }
+    .btn-topic:hover {
+      border-color: #16a34a;
+      color: #16a34a;
+    }
+    .btn-topic.active {
+      background: linear-gradient(135deg, #16a34a, #0284c7);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);
+    }
+
+    /* Reading Text */
+    .reading-text {
+      font-size: 1.03rem;
+      text-align: justify;
+    }
+
+    /* Quiz Options */
+    .quiz-option-btn {
+      text-align: left;
+      padding: 0.85rem 1.1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      background-color: #ffffff;
+      font-weight: 600;
+      color: #1e293b;
+      transition: all 0.2s ease;
+    }
+
+    .quiz-option-btn:hover:not(:disabled) {
+      border-color: #0284c7;
+      background-color: #f0f9ff;
+      transform: translateX(4px);
+    }
+
+    .quiz-option-btn.correct {
+      border-color: #16a34a !important;
+      background-color: #dcfce7 !important;
+      color: #14532d !important;
+    }
+
+    .quiz-option-btn.wrong {
+      border-color: #dc2626 !important;
+      background-color: #fee2e2 !important;
+      color: #7f1d1d !important;
+    }
+
+    /* Score Circle */
+    .score-circle {
+      width: 165px;
+      height: 165px;
+      border-radius: 50%;
+      background: #f0fdf4;
+      border: 8px solid #16a34a;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation & Progress Bar -->
+  <header class="sticky-top bg-white shadow-sm border-bottom border-success-subtle" id="topHeader" style="display: none;">
+    <div class="container py-2">
+      <div class="d-flex justify-content-between align-items-center mb-1">
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge bg-success rounded-pill"><i class="bi bi-compass"></i> Grade IX English</span>
+          <span class="fw-bold text-primary-dark small d-none d-md-inline" id="navStudentInfo"></span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-sm btn-outline-secondary rounded-pill" data-bs-toggle="modal" data-bs-target="#appsScriptModal" title="Kode Google Apps Script">
+            <i class="bi bi-code-slash"></i> <span class="d-none d-sm-inline">Backend GAS</span>
+          </button>
+          <span class="badge bg-primary-subtle text-primary-emphasis border border-primary-subtle px-3 py-2 rounded-pill">
+            <i class="bi bi-star-fill text-warning me-1"></i> Score: <span id="liveScore">0</span>
+          </span>
+        </div>
+      </div>
+      <!-- Progress Bar -->
+      <div class="progress" style="height: 8px;" role="progressbar" aria-label="Learning Progress">
+        <div class="progress-bar bg-gradient-nature progress-bar-striped progress-bar-animated" id="mainProgressBar" style="width: 0%"></div>
+      </div>
+      <!-- Step Indicator -->
+      <div class="d-flex justify-content-between text-muted x-small mt-1 px-1">
+        <span id="stepLabel1" class="step-dot active">1. Identity</span>
+        <span id="stepLabel2" class="step-dot">2. Objectives</span>
+        <span id="stepLabel3" class="step-dot">3. Material</span>
+        <span id="stepLabel4" class="step-dot">4. Reading & Quiz</span>
+        <span id="stepLabel5" class="step-dot">5. Result</span>
+        <span id="stepLabel6" class="step-dot">6. Reflection</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container my-4">
+
+    <!-- 1. HOME PAGE -->
+    <section id="section-home" class="page-section active">
+      <div class="hero-card p-4 p-md-5 rounded-4 shadow-lg text-center position-relative overflow-hidden">
+        <div class="hero-badge mb-3 d-inline-block px-3 py-1 rounded-pill bg-white text-success fw-bold shadow-sm">
+          <i class="bi bi-book-half me-1"></i> Bahasa Inggris Kelas IX • SMP Islam Terpadu
+        </div>
+        
+        <!-- Nature & Animal Illustration SVG -->
+        <div class="hero-illustration my-3">
+          <svg viewBox="0 0 600 220" class="w-100" style="max-height: 210px;" xmlns="http://www.w3.org/2000/svg">
+            <!-- Sky & Sun -->
+            <circle cx="500" cy="50" r="32" fill="#FDE047" opacity="0.9"/>
+            <!-- Mountains / Volcano -->
+            <polygon points="80,190 190,65 300,190" fill="#1E6091"/>
+            <polygon points="168,90 190,65 212,90 198,85 190,95 182,85" fill="#F8FAFC"/>
+            <polygon points="230,190 350,80 470,190" fill="#2A9D8F"/>
+            <!-- Clouds -->
+            <path d="M100,45 Q115,30 130,45 Q145,35 155,50 L95,50 Z" fill="#FFFFFF" opacity="0.85"/>
+            <path d="M360,40 Q375,25 390,40 Q405,30 415,45 L355,45 Z" fill="#FFFFFF" opacity="0.85"/>
+            <!-- Trees -->
+            <rect x="65" y="155" width="8" height="35" fill="#78350F"/>
+            <circle cx="69" cy="145" r="22" fill="#16A34A"/>
+            <rect x="495" y="150" width="10" height="40" fill="#78350F"/>
+            <circle cx="500" cy="138" r="26" fill="#15803D"/>
+            <!-- Ground -->
+            <rect x="20" y="188" width="560" height="16" rx="8" fill="#22C55E"/>
+            <!-- Cute Stylized Animal (Komodo / Reptile Silhouette Badge) -->
+            <ellipse cx="300" cy="176" rx="45" ry="12" fill="#0F766E"/>
+            <circle cx="348" cy="170" r="10" fill="#0F766E"/>
+            <circle cx="351" cy="168" r="2.5" fill="#FFFFFF"/>
+            <path d="M255,176 Q220,165 205,182" stroke="#0F766E" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <h1 class="display-5 fw-extrabold text-white mb-2 text-shadow">
+          REPORT TEXT EXPLORER
+        </h1>
+        <p class="lead text-white-90 fw-semibold mb-3">
+          "Discover the World Around Us"
+        </p>
+        <p class="text-white-80 mx-auto mb-4" style="max-width: 650px;">
+          <em>"Dan di bumi ini terdapat tanda-tanda (kekuasaan Allah) bagi orang-orang yang yakin." (QS. Adz-Dzariyat: 20)</em><br/>
+          Mari menjelajahi keajaiban alam dan satwa ciptaan Allah SWT sambil mengasah kemampuan membaca teks bahasa Inggris!
+        </p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <button class="btn btn-warning btn-lg px-5 py-3 rounded-pill fw-bold shadow text-dark pulse-btn" onclick="goToSection('section-identity', 1)">
+            <i class="bi bi-rocket-takeoff-fill me-2"></i> START LEARNING
+          </button>
+          <button class="btn btn-outline-light btn-lg px-4 py-3 rounded-pill fw-bold" data-bs-toggle="modal" data-bs-target="#appsScriptModal">
+            <i class="bi bi-filetype-js me-1"></i> Setup Google Sheet
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. STUDENT IDENTITY -->
+    <section id="section-identity" class="page-section">
+      <div class="card border-0 shadow-sm rounded-4 mx-auto" style="max-width: 580px;">
+        <div class="card-header bg-nature-gradient text-white p-4 rounded-top-4">
+          <h3 class="mb-1 fw-bold"><i class="bi bi-person-badge me-2"></i>Student Identity</h3>
+          <p class="mb-0 small opacity-90">Isi identitasmu dengan lengkap sebelum memulai eksplorasi.</p>
+        </div>
+        <div class="card-body p-4">
+          <form id="identityForm" novalidate>
+            <div class="mb-3">
+              <label for="studentName" class="form-label fw-bold">Student Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control form-control-lg" id="studentName" placeholder="Contoh: Ahmad Fauzan" required />
+              <div class="invalid-feedback">Nama lengkap wajib diisi.</div>
+            </div>
+            <div class="mb-3">
+              <label for="studentClass" class="form-label fw-bold">Class <span class="text-danger">*</span></label>
+              <select class="form-select form-select-lg" id="studentClass" required>
+                <option value="" selected disabled>-- Pilih Kelas --</option>
+                <option value="IX-A">IX-A</option>
+                <option value="IX-B">IX-B</option>
+                <option value="IX-C">IX-C</option>
+                <option value="IX-D">IX-D</option>
+              </select>
+              <div class="invalid-feedback">Silakan pilih kelasmu.</div>
+            </div>
+            <div class="mb-4">
+              <label for="attendanceNumber" class="form-label fw-bold">Attendance Number (Nomor Absen) <span class="text-danger">*</span></label>
+              <input type="number" class="form-control form-control-lg" id="attendanceNumber" min="1" max="50" placeholder="Contoh: 12" required />
+              <div class="invalid-feedback">Nomor absen wajib diisi (1-50).</div>
+            </div>
+
+            <div id="duplicateWarning" class="alert alert-warning d-none small">
+              <i class="bi bi-exclamation-triangle-fill me-1"></i>
+              Data dengan nama & kelas ini sudah pernah mengirimkan nilai. Anda tetap dapat berlatih, namun pengiriman ulang ke server dibatasi untuk menjaga keaslian nilai.
+            </div>
+
+            <div class="d-flex justify-content-between">
+              <button type="button" class="btn btn-outline-secondary px-4 rounded-pill" onclick="goToSection('section-home', 0)">
+                <i class="bi bi-arrow-left me-1"></i> Back
+              </button>
+              <button type="submit" class="btn btn-success px-4 rounded-pill fw-bold">
+                Continue <i class="bi bi-arrow-right ms-1"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LEARNING OBJECTIVES -->
+    <section id="section-objectives" class="page-section">
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-header bg-primary text-white p-4 rounded-top-4">
+          <h3 class="mb-1 fw-bold"><i class="bi bi-bullseye me-2"></i>Learning Objectives</h3>
+          <p class="mb-0 small opacity-90">Capaian Pembelajaran: Peserta didik mampu mengidentifikasi <em>detailed information</em> dari teks report.</p>
+        </div>
+        <div class="card-body p-4">
+          <p class="text-muted mb-4">Setelah menyelesaikan media pembelajaran interaktif ini, kamu diharapkan mampu:</p>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="objective-item p-3 rounded-3 border bg-light-green h-100 fade-in-up">
+                <span class="badge bg-success mb-2">Objective 1</span>
+                <h6 class="fw-bold mb-1">Identify Specific Information</h6>
+                <p class="small text-muted mb-0">Mengidentifikasi informasi spesifik (nama ilmiah, habitat, ukuran, makanan) dalam <em>report text</em>.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="objective-item p-3 rounded-3 border bg-light-blue h-100 fade-in-up">
+                <span class="badge bg-primary mb-2">Objective 2</span>
+                <h6 class="fw-bold mb-1">Find Key Facts</h6>
+                <p class="small text-muted mb-0">Menemukan fakta-fakta ilmiah penting secara eksplisit berdasarkan bacaan.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="objective-item p-3 rounded-3 border bg-light-blue h-100 fade-in-up">
+                <span class="badge bg-primary mb-2">Objective 3</span>
+                <h6 class="fw-bold mb-1">Identify Object Characteristics</h6>
+                <p class="small text-muted mb-0">Mengidentifikasi ciri fisik, perilaku, dan karakteristik objek yang dijelaskan dalam teks.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="objective-item p-3 rounded-3 border bg-light-green h-100 fade-in-up">
+                <span class="badge bg-success mb-2">Objective 4</span>
+                <h6 class="fw-bold mb-1">Determine True & False Statements</h6>
+                <p class="small text-muted mb-0">Menentukan pernyataan yang benar atau salah berdasarkan fakta dalam teks.</p>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="objective-item p-3 rounded-3 border bg-warning-subtle fade-in-up">
+                <span class="badge bg-warning text-dark mb-2">Objective 5</span>
+                <h6 class="fw-bold mb-1">Answer Reading Comprehension Questions</h6>
+                <p class="small text-muted mb-0">Menjawab pertanyaan pemahaman bacaan (LOTS, MOTS, dan HOTS) dengan tepat sebagai bentuk rasa syukur atas kebesaran ciptaan Allah SWT.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between mt-4">
+            <button class="btn btn-outline-secondary px-4 rounded-pill" onclick="goToSection('section-identity', 1)">
+              <i class="bi bi-arrow-left me-1"></i> Back
+            </button>
+            <button class="btn btn-success px-4 rounded-pill fw-bold" onclick="goToSection('section-material', 3)">
+              Learn the Material <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LEARN THE MATERIAL -->
+    <section id="section-material" class="page-section">
+      <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-header bg-nature-gradient text-white p-4 rounded-top-4">
+          <h3 class="mb-1 fw-bold"><i class="bi bi-journal-richtext me-2"></i>Learn the Material: Report Text</h3>
+          <p class="mb-0 small opacity-90">Klik setiap tab materi di bawah ini untuk memahami konsep dasar Report Text.</p>
+        </div>
+        <div class="card-body p-4">
+          <!-- Interactive Tabs -->
+          <ul class="nav nav-pills nav-fill gap-2 mb-4 p-2 bg-light rounded-3" id="materialTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active fw-bold" data-bs-toggle="pill" data-bs-target="#tab-def" type="button">1. Definition & Function</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link fw-bold" data-bs-toggle="pill" data-bs-target="#tab-struct" type="button">2. Generic Structure</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link fw-bold" data-bs-toggle="pill" data-bs-target="#tab-lang" type="button">3. Language Features</button>
+            </li>
+          </ul>
+
+          <div class="tab-content" id="materialTabContent">
+            <!-- Tab 1: Definition & Social Function -->
+            <div class="tab-pane fade show active" id="tab-def">
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <div class="p-4 rounded-4 border border-success-subtle bg-light-green h-100">
+                    <h5 class="fw-bold text-success"><i class="bi bi-info-circle-fill me-2"></i>Definition of Report Text</h5>
+                    <p><strong>Report Text</strong> is a text that presents information about something in general based on research, observation, or scientific facts.</p>
+                    <div class="alert alert-light border small mb-0">
+                      <strong>Bedanya dengan Descriptive Text:</strong><br/>
+                      • <em>Descriptive</em>: Membahas objek <strong>spesifik</strong> (Contoh: <em>My pet cat, Brownie</em>).<br/>
+                      • <em>Report</em>: Membahas objek secara <strong>umum/ilmiah</strong> (Contoh: <em>Cats in general</em>).
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="p-4 rounded-4 border border-primary-subtle bg-light-blue h-100">
+                    <h5 class="fw-bold text-primary"><i class="bi bi-lightbulb-fill me-2"></i>Social Function (Tujuan Sosial)</h5>
+                    <p>To describe the way things are, with reference to a range of natural, man-made, and social phenomena in our environment.</p>
+                    <p class="small text-muted mb-0">
+                      Secara sederhana: Menyampaikan fakta-fakta objektif tentang hewan, tumbuhan, fenomena alam, atau benda di sekitar kita agar pembaca memperoleh pengetahuan yang akurat.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 2: Generic Structure -->
+            <div class="tab-pane fade" id="tab-struct">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="card border-success h-100 rounded-4">
+                    <div class="card-body">
+                      <span class="badge bg-success mb-2">Part 1</span>
+                      <h5 class="fw-bold">a. General Classification</h5>
+                      <p class="small">Berisi pernyataan umum yang memperkenalkan objek yang dibahas, meliputi nama ilmiah, kelas/kategori, atau definisi umumnya.</p>
+                      <div class="bg-light p-3 rounded-3 small">
+                        <strong>Example:</strong><br/>
+                        <em>"Komodo dragons (Varanus komodoensis) are the largest living lizards on Earth. They belong to the monitor lizard family."</em>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="card border-primary h-100 rounded-4">
+                    <div class="card-body">
+                      <span class="badge bg-primary mb-2">Part 2</span>
+                      <h5 class="fw-bold">b. Description</h5>
+                      <p class="small">Menjelaskan fakta-fakta rinci tentang objek tersebut, seperti: ciri fisik (<em>physical appearance</em>), habitat, makanan (<em>diet</em>), perilaku (<em>behavior</em>), dan cara berkembang biak.</p>
+                      <div class="bg-light p-3 rounded-3 small">
+                        <strong>Example:</strong><br/>
+                        <em>"Adult Komodo dragons can grow up to 3 meters long and weigh around 70 kilograms. They live on Indonesian islands such as Komodo and Rinca."</em>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 3: Language Features -->
+            <div class="tab-pane fade" id="tab-lang">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="p-3 border rounded-3 h-100">
+                    <h6 class="fw-bold text-success">a. Simple Present Tense</h6>
+                    <p class="small text-muted mb-1">Digunakan untuk menyatakan fakta umum dan kebenaran ilmiah.</p>
+                    <span class="badge bg-success-subtle text-success-emphasis">Example: Orangutans <u>live</u> in tropical rainforests.</span>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="p-3 border rounded-3 h-100">
+                    <h6 class="fw-bold text-primary">b. General Nouns</h6>
+                    <p class="small text-muted mb-1">Kata benda yang merujuk pada kelompok umum (biasanya bentuk jamak tanpa 'the').</p>
+                    <span class="badge bg-primary-subtle text-primary-emphasis">Example: <u>Volcanoes</u>, <u>Komodo dragons</u>, <u>Reptiles</u>.</span>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="p-3 border rounded-3 h-100">
+                    <h6 class="fw-bold text-success">c. Technical Terms</h6>
+                    <p class="small text-muted mb-1">Istilah ilmiah atau teknis yang berkaitan dengan topik bacaan.</p>
+                    <span class="badge bg-success-subtle text-success-emphasis">Example: <u>Carnivores</u>, <u>magma</u>, <u>arboreal</u>, <u>venom</u>.</span>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="p-3 border rounded-3 h-100">
+                    <h6 class="fw-bold text-primary">d. Relating Verbs (Linking Verbs)</h6>
+                    <p class="small text-muted mb-1">Kata kerja penghubung untuk mendeskripsikan identitas atau ciri objek.</p>
+                    <span class="badge bg-primary-subtle text-primary-emphasis">Example: <u>is</u>, <u>are</u>, <u>have</u>, <u>belong to</u>, <u>consist of</u>.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between mt-4">
+            <button class="btn btn-outline-secondary px-4 rounded-pill" onclick="goToSection('section-objectives', 2)">
+              <i class="bi bi-arrow-left me-1"></i> Back
+            </button>
+            <button class="btn btn-success px-4 rounded-pill fw-bold" onclick="startReadingCorner()">
+              Go to Reading Corner <i class="bi bi-book ms-1"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 & 6. READING CORNER + INTERACTIVE QUIZ -->
+    <section id="section-reading" class="page-section">
+      <!-- Topic Selector Pills -->
+      <div class="d-flex flex-wrap gap-2 justify-content-center mb-3" id="textTopicNav">
+        <button class="btn btn-topic active" id="topicBtn0" onclick="selectText(0)">
+          <i class="bi bi-1-circle-fill me-1"></i> Komodo Dragons <span class="badge bg-light text-dark ms-1" id="statusText0">Unfinished</span>
+        </button>
+        <button class="btn btn-topic" id="topicBtn1" onclick="selectText(1)">
+          <i class="bi bi-2-circle-fill me-1"></i> Orangutans <span class="badge bg-light text-dark ms-1" id="statusText1">Unfinished</span>
+        </button>
+        <button class="btn btn-topic" id="topicBtn2" onclick="selectText(2)">
+          <i class="bi bi-3-circle-fill me-1"></i> Volcanoes <span class="badge bg-light text-dark ms-1" id="statusText2">Unfinished</span>
+        </button>
+      </div>
+
+      <div class="row g-4">
+        <!-- Reading Passage Column -->
+        <div class="col-lg-6">
+          <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-nature-gradient text-white p-3 rounded-top-4 d-flex justify-content-between align-items-center">
+              <h5 class="mb-0 fw-bold" id="readingTitle">Text 1: Komodo Dragons</h5>
+              <span class="badge bg-white text-success" id="readingWordCount">178 words</span>
+            </div>
+            <div class="card-body p-4">
+              <!-- Dynamic Illustration Container -->
+              <div id="readingIllustration" class="mb-3 rounded-3 overflow-hidden border bg-light text-center p-2"></div>
+              
+              <!-- Passage Content -->
+              <div id="readingContent" class="reading-text lh-lg text-dark"></div>
+
+              <!-- Islamic Value Reflection Box -->
+              <div class="alert alert-success mt-3 mb-0 small rounded-3">
+                <i class="bi bi-stars me-1"></i> <strong>Tadabbur Alam:</strong> <span id="readingTadabbur"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Quiz Column -->
+        <div class="col-lg-6">
+          <div class="card border-0 shadow-sm rounded-4 h-100">
+            <div class="card-header bg-primary text-white p-3 rounded-top-4 d-flex justify-content-between align-items-center">
+              <h5 class="mb-0 fw-bold"><i class="bi bi-patch-question-fill me-2"></i>Comprehension Quiz</h5>
+              <span class="badge bg-warning text-dark" id="quizQuestionCounter">Question 1 of 5</span>
+            </div>
+            <div class="card-body p-4 d-flex flex-column justify-content-between">
+              <div>
+                <div class="mb-2">
+                  <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle" id="questionLevelBadge">LOTS • Detailed Info</span>
+                </div>
+                <h5 class="fw-bold mb-4" id="quizQuestionText">Loading question...</h5>
+
+                <!-- Options Container -->
+                <div id="quizOptions" class="d-grid gap-2"></div>
+
+                <!-- 7. INSTANT FEEDBACK BOX -->
+                <div id="instantFeedbackBox" class="mt-4 p-3 rounded-3 d-none">
+                  <h6 class="fw-bold mb-1" id="feedbackTitle"></h6>
+                  <p class="small mb-1" id="feedbackExplanation"></p>
+                  <p class="small fw-semibold mb-0 fst-italic" id="feedbackMotivation"></p>
+                </div>
+              </div>
+
+              <!-- Quiz Navigation Buttons -->
+              <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
+                <button class="btn btn-outline-secondary rounded-pill px-3" id="prevQuestionBtn" onclick="prevQuestion()">
+                  <i class="bi bi-chevron-left"></i> Prev Q
+                </button>
+                <button class="btn btn-primary rounded-pill px-4 fw-bold d-none" id="nextQuestionBtn" onclick="nextQuestion()">
+                  Next Question <i class="bi bi-chevron-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation for Reading Section -->
+      <div class="d-flex justify-content-between mt-4">
+        <button class="btn btn-outline-secondary px-4 rounded-pill" onclick="goToSection('section-material', 3)">
+          <i class="bi bi-arrow-left me-1"></i> Back to Material
+        </button>
+        <button class="btn btn-success px-4 rounded-pill fw-bold" id="finishAllQuizzesBtn" onclick="goToFinalScore()" disabled>
+          View Final Score <i class="bi bi-trophy-fill ms-1"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- 8. FINAL SCORE -->
+    <section id="section-score" class="page-section">
+      <div class="card border-0 shadow-lg rounded-4 mx-auto text-center overflow-hidden" style="max-width: 680px;">
+        <div class="bg-nature-gradient text-white p-4">
+          <i class="bi bi-award-fill display-3 text-warning"></i>
+          <h2 class="fw-extrabold mt-2 mb-0">LEARNING RESULT</h2>
+          <p class="mb-0 opacity-90">Report Text Explorer: Discover the World Around Us</p>
+        </div>
+        <div class="card-body p-4 p-md-5">
+          <div class="row g-2 mb-4 text-start bg-light p-3 rounded-3 border">
+            <div class="col-6"><strong>Student Name:</strong> <span id="resName">-</span></div>
+            <div class="col-6"><strong>Class:</strong> <span id="resClass">-</span></div>
+            <div class="col-6"><strong>Attendance No:</strong> <span id="resAttendance">-</span></div>
+            <div class="col-6"><strong>Total Questions:</strong> 15 Questions</div>
+          </div>
+
+          <!-- Score Circle -->
+          <div class="score-circle mx-auto mb-3 d-flex flex-column justify-content-center align-items-center shadow">
+            <span class="small text-uppercase fw-bold text-muted">Final Score</span>
+            <span class="display-3 fw-extrabold text-success" id="resFinalScore">0</span>
+          </div>
+
+          <h4 class="fw-bold text-primary mb-2" id="resPredicate">Predikat: -</h4>
+          <p class="text-muted mb-4" id="resMotivation">-</p>
+
+          <div class="row g-3 mb-4">
+            <div class="col-4">
+              <div class="p-3 rounded-3 bg-success-subtle text-success-emphasis">
+                <div class="h4 fw-bold mb-0" id="resCorrect">0</div>
+                <div class="small">Correct</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="p-3 rounded-3 bg-danger-subtle text-danger-emphasis">
+                <div class="h4 fw-bold mb-0" id="resWrong">0</div>
+                <div class="small">Incorrect</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="p-3 rounded-3 bg-primary-subtle text-primary-emphasis">
+                <div class="h6 fw-bold mb-0" id="resPerText">0 / 0 / 0</div>
+                <div class="small">T1 / T2 / T3</div>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-lg px-5 rounded-pill fw-bold" onclick="goToSection('section-reflection', 6)">
+            Continue to Learning Reflection <i class="bi bi-arrow-right ms-1"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. LEARNING REFLECTION -->
+    <section id="section-reflection" class="page-section">
+      <div class="card border-0 shadow-sm rounded-4 mx-auto" style="max-width: 720px;">
+        <div class="card-header bg-primary text-white p-4 rounded-top-4">
+          <h3 class="mb-1 fw-bold"><i class="bi bi-chat-heart-fill me-2"></i>Learning Reflection</h3>
+          <p class="mb-0 small opacity-90">Refleksikan pengalaman belajarmu hari ini dan kirimkan hasil belajarmu ke guru.</p>
+        </div>
+        <div class="card-body p-4">
+          <form id="reflectionForm">
+            <div class="mb-3">
+              <label class="form-label fw-bold">1. What did you learn today? <span class="text-danger">*</span></label>
+              <textarea class="form-control" id="refLearned" rows="2" placeholder="Tuliskan hal baru yang kamu pelajari hari ini..." required></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">2. What information was easy to find? <span class="text-danger">*</span></label>
+              <textarea class="form-control" id="refEasy" rows="2" placeholder="Informasi apa yang paling mudah kamu temukan dari bacaan?" required></textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">3. What difficulties did you face? <span class="text-danger">*</span></label>
+              <textarea class="form-control" id="refDifficulties" rows="2" placeholder="Kesulitan apa yang kamu temui saat membaca atau menjawab soal?" required></textarea>
+            </div>
+            <div class="mb-4">
+              <label class="form-label fw-bold">4. How confident are you in understanding report texts? <span class="text-danger">*</span></label>
+              <select class="form-select" id="refConfidence" required>
+                <option value="" selected disabled>-- Pilih Tingkat Kepercayaan Diri --</option>
+                <option value="Very Confident (Sangat Percaya Diri)">⭐⭐⭐⭐⭐ Very Confident (Sangat Percaya Diri)</option>
+                <option value="Confident (Percaya Diri)">⭐⭐⭐⭐ Confident (Percaya Diri)</option>
+                <option value="Fairly Confident (Cukup Percaya Diri)">⭐⭐⭐ Fairly Confident (Cukup Percaya Diri)</option>
+                <option value="Need More Practice (Butuh Latihan Lagi)">⭐⭐ Need More Practice (Butuh Latihan Lagi)</option>
+              </select>
+            </div>
+
+            <!-- Submission Status Alert -->
+            <div id="submitAlert" class="alert d-none" role="alert"></div>
+
+            <div class="d-flex justify-content-between align-items-center">
+              <button type="button" class="btn btn-outline-secondary px-4 rounded-pill" onclick="goToSection('section-score', 5)">
+                <i class="bi bi-arrow-left me-1"></i> Back
+              </button>
+              <button type="submit" class="btn btn-success btn-lg px-5 rounded-pill fw-bold" id="submitFinalBtn">
+                <i class="bi bi-cloud-arrow-up-fill me-2"></i> Submit All Results
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Panduan & Kode Google Apps Script untuk Guru -->
+  <div class="modal fade" id="appsScriptModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content rounded-4">
+        <div class="modal-header bg-nature-gradient text-white">
+          <h5 class="modal-title fw-bold"><i class="bi bi-table me-2"></i>Integrasi Google Spreadsheet (Code.gs)</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="alert alert-info small">
+            <strong>Langkah Pemasangan:</strong>
+            <ol class="mb-0 ps-3">
+              <li>Buat Google Spreadsheet baru & salin <strong>Sheet ID</strong> dari URL-nya.</li>
+              <li>Klik menu <strong>Ekstensi &gt; Apps Script</strong>, lalu tempel kode di bawah ini.</li>
+              <li>Klik <strong>Terapkan &gt; Deployment baru &gt; Aplikasi web</strong> (Akses: <em>Siapa saja</em>).</li>
+              <li>Masukkan <code>GOOGLE_SHEET_ID</code> dan <code>GOOGLE_SCRIPT_URL</code> ke objek <code>CONFIG</code> di dalam file HTML ini.</li>
+            </ol>
+          </div>
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="fw-bold small">Kode Google Apps Script (Code.gs):</span>
+            <button class="btn btn-sm btn-success" onclick="copyGasCode()">
+              <i class="bi bi-clipboard me-1"></i> Copy Code.gs
+            </button>
+          </div>
+          <pre class="bg-dark text-light p-3 rounded-3 small" style="max-height: 300px; overflow-y: auto;"><code id="gasCodeSnippet">function doPost(e) {
+  try {
+    const data = JSON.parse(e.postData.contents);
+    const ss = data.sheetId && !data.sheetId.includes("PASTE_YOUR")
+      ? SpreadsheetApp.openById(data.sheetId)
+      : SpreadsheetApp.getActiveSpreadsheet();
+
+    const studentSheet = getOrCreateSheet(ss, "Student Data", [
+      "Submission Date", "Student Name", "Class", "Attendance Number", "Final Score", "Status"
+    ]);
+    const quizSheet = getOrCreateSheet(ss, "Quiz Results", [
+      "Submission Date", "Student Name", "Class", "Attendance Number",
+      "Text 1 Score", "Text 2 Score", "Text 3 Score", "Total Correct", "Total Wrong", "Final Score", "Answers Detail"
+    ]);
+    const reflectionSheet = getOrCreateSheet(ss, "Learning Reflection", [
+      "Submission Date", "Student Name", "Class", "Attendance Number",
+      "What did you learn?", "Easy to find?", "Difficulties?", "Confidence Level"
+    ]);
+
+    const existingRows = studentSheet.getDataRange().getValues();
+    for (let i = 1; i < existingRows.length; i++) {
+      if (
+        String(existingRows[i][1]).trim().toLowerCase() === String(data.studentName).trim().toLowerCase() &&
+        String(existingRows[i][2]).trim().toLowerCase() === String(data.studentClass).trim().toLowerCase() &&
+        String(existingRows[i][3]).trim() === String(data.attendanceNumber).trim()
+      ) {
+        return ContentService.createTextOutput(JSON.stringify({ status: "duplicate" })).setMimeType(ContentService.MimeType.JSON);
+      }
+    }
+
+    const timestamp = data.submissionDate || new Date().toLocaleString("id-ID");
+    studentSheet.appendRow([timestamp, data.studentName, data.studentClass, data.attendanceNumber, data.finalScore, "Completed"]);
+    quizSheet.appendRow([timestamp, data.studentName, data.studentClass, data.attendanceNumber, data.scoreText1, data.scoreText2, data.scoreText3, data.totalCorrect, data.totalWrong, data.finalScore, data.answersSummary]);
+    reflectionSheet.appendRow([timestamp, data.studentName, data.studentClass, data.attendanceNumber, data.refLearned, data.refEasy, data.refDifficulties, data.refConfidence]);
+
+    return ContentService.createTextOutput(JSON.stringify({ status: "success" })).setMimeType(ContentService.MimeType.JSON);
+  } catch (error) {
+    return ContentService.createTextOutput(JSON.stringify({ status: "error", message: error.toString() })).setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function getOrCreateSheet(ss, sheetName, headers) {
+  let sheet = ss.getSheetByName(sheetName);
+  if (!sheet) {
+    sheet = ss.insertSheet(sheetName);
+    sheet.appendRow(headers);
+    const headerRange = sheet.getRange(1, 1, 1, headers.length);
+    headerRange.setFontWeight("bold").setBackground("#15803d").setFontColor("#ffffff");
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="text-center text-muted small py-4">
+    <p class="mb-0">Report Text Explorer • Media Pembelajaran Bahasa Inggris Kelas IX SMP Islam Terpadu</p>
+  </footer>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /**
+     * ============================================================================
+     * KONFIGURASI GOOGLE APPS SCRIPT & SPREADSHEET
+     * Ganti kedua nilai di bawah ini setelah Anda mempublikasikan Google Apps Script
+     * ============================================================================
+     */
+    const CONFIG = {
+      GOOGLE_SHEET_ID: "PASTE_YOUR_GOOGLE_SHEET_ID_HERE",
+      GOOGLE_SCRIPT_URL: "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE"
+    };
+
+    /**
+     * ============================================================================
+     * BANK DATA BACAAN (A2-B1, 150-200 KATA) & SOAL (40% LOTS, 40% MOTS, 20% HOTS)
+     * ============================================================================
+     */
+    const READING_DATA = [
+      {
+        id: 0,
+        title: "Text 1: Komodo Dragons",
+        wordCount: "178 words",
+        tadabbur: "Komodo adalah satwa endemik Indonesia yang menunjukkan keunikan dan keagungan ciptaan Allah SWT.",
+        svgIllustration: `
+          <svg viewBox="0 0 400 130" style="max-height:125px" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="130" fill="#ECFDF5"/>
+            <ellipse cx="200" cy="112" rx="150" ry="10" fill="#BBF7D0"/>
+            <!-- Body -->
+            <ellipse cx="200" cy="82" rx="68" ry="18" fill="#4D7C0F"/>
+            <!-- Tail -->
+            <path d="M134,82 Q80,75 45,98" stroke="#4D7C0F" stroke-width="11" fill="none" stroke-linecap="round"/>
+            <!-- Head -->
+            <ellipse cx="275" cy="76" rx="22" ry="12" fill="#3F6212"/>
+            <circle cx="282" cy="73" r="3" fill="#FFFFFF"/>
+            <circle cx="283" cy="73" r="1.5" fill="#000000"/>
+            <!-- Forked Tongue -->
+            <path d="M297,78 L314,76 M314,76 L321,72 M314,76 L321,80" stroke="#EF4444" stroke-width="2" fill="none"/>
+            <!-- Legs -->
+            <path d="M165,94 L155,110 M235,94 L245,110" stroke="#365314" stroke-width="7" stroke-linecap="round"/>
+            <text x="12" y="22" font-size="12" font-weight="bold" fill="#15803D">Varanus komodoensis • Native to Indonesia</text>
+          </svg>
+        `,
+        passage: `
+          <p><strong>Komodo dragons</strong> (<em>Varanus komodoensis</em>) are the largest living lizards on Earth. They belong to the monitor lizard family and are native to several Indonesian islands, including Komodo, Rinca, Flores, and Gili Motang.</p>
+          <p>Adult Komodo dragons can grow up to 3 meters in length and weigh around 70 kilograms. They have rough, scaly skin that is usually gray or brownish, a long muscular tail, and sharp curved claws. Their keen sense of smell helps them detect dead animals from up to 4 kilometers away using their forked yellow tongues.</p>
+          <p>As carnivores, Komodo dragons eat deer, wild pigs, water buffalo, and carrion. To hunt and protect themselves, they use their strong tails, sharp teeth, and venomous bites. Their venom lowers blood pressure and prevents blood clotting, which weakens their prey quickly. Today, Komodo dragons are protected species because their natural habitat is shrinking.</p>
+        `,
+        questions: [
+          {
+            level: "LOTS • Remembering",
+            question: "What is the scientific name of the Komodo dragon?",
+            options: [
+              "A. Pongo pygmaeus",
+              "B. Varanus komodoensis",
+              "C. Panthera tigris",
+              "D. Elephas maximus"
+            ],
+            answer: 1,
+            explanation: "Pada paragraf pertama tertulis jelas: 'Komodo dragons (Varanus komodoensis) are the largest living lizards on Earth.'"
+          },
+          {
+            level: "LOTS • Remembering",
+            question: "How heavy can an adult Komodo dragon be?",
+            options: [
+              "A. Around 30 kilograms",
+              "B. Around 50 kilograms",
+              "C. Around 70 kilograms",
+              "D. Around 100 kilograms"
+            ],
+            answer: 2,
+            explanation: "Paragraf kedua menyebutkan bahwa Komodo dewasa dapat tumbuh hingga 3 meter dan memiliki berat sekitar 70 kilogram ('weigh around 70 kilograms')."
+          },
+          {
+            level: "MOTS • Understanding",
+            question: "How do Komodo dragons detect dead animals from far away?",
+            options: [
+              "A. By using their sharp curved claws",
+              "B. By using their forked yellow tongues to smell",
+              "C. By listening with their large ears",
+              "D. By climbing tall trees to see"
+            ],
+            answer: 1,
+            explanation: "Indra penciuman mereka yang tajam membantu mendeteksi bangkai hingga jarak 4 km menggunakan lidah kuning bercabang ('using their forked yellow tongues')."
+          },
+          {
+            level: "MOTS • Applying",
+            question: "How does a Komodo dragon's venom affect its prey?",
+            options: [
+              "A. It makes the prey fall asleep immediately",
+              "B. It increases the prey's body temperature",
+              "C. It lowers blood pressure and stops blood clotting",
+              "D. It paralyzes the prey's eyesight"
+            ],
+            answer: 2,
+            explanation: "Paragraf ketiga menjelaskan: 'Their venom lowers blood pressure and prevents blood clotting, which weakens their prey quickly.'"
+          },
+          {
+            level: "HOTS • Analyzing",
+            question: "According to the text, which statement is CORRECT about Komodo dragons?",
+            options: [
+              "A. They are herbivores that only eat tropical leaves.",
+              "B. They can be found naturally on all islands in Indonesia.",
+              "C. They are protected because their natural habitat is decreasing.",
+              "D. Female Komodos are larger than 5 meters long."
+            ],
+            answer: 2,
+            explanation: "Kalimat terakhir menyatakan: 'Today, Komodo dragons are protected species because their natural habitat is shrinking' (shrinking = decreasing)."
+          }
+        ]
+      },
+      {
+        id: 1,
+        title: "Text 2: Orangutans",
+        wordCount: "172 words",
+        tadabbur: "Orangutan memiliki kecerdasan luar biasa dalam merawat anaknya. Ini mengajarkan kita pentingnya kasih sayang dan menjaga kelestarian hutan.",
+        svgIllustration: `
+          <svg viewBox="0 0 400 130" style="max-height:125px" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="130" fill="#F0FDF4"/>
+            <!-- Tree Branch -->
+            <path d="M20,45 Q200,60 380,35" stroke="#78350F" stroke-width="10" fill="none"/>
+            <circle cx="80" cy="35" r="22" fill="#16A34A"/>
+            <circle cx="320" cy="30" r="25" fill="#15803D"/>
+            <!-- Orangutan Body -->
+            <ellipse cx="200" cy="85" rx="26" ry="30" fill="#C2410C"/>
+            <circle cx="200" cy="55" r="17" fill="#EA580C"/>
+            <circle cx="200" cy="57" r="11" fill="#FED7AA"/>
+            <circle cx="196" cy="54" r="2" fill="#1E293B"/>
+            <circle cx="204" cy="54" r="2" fill="#1E293B"/>
+            <!-- Long Arms holding branch -->
+            <path d="M180,72 Q155,55 160,48" stroke="#C2410C" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <path d="M220,72 Q245,55 240,48" stroke="#C2410C" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <text x="12" y="22" font-size="12" font-weight="bold" fill="#9A3412">Pongo • Arboreal Great Apes of Borneo & Sumatra</text>
+          </svg>
+        `,
+        passage: `
+          <p><strong>Orangutans</strong> (<em>Pongo</em>) are intelligent great apes native to the tropical rainforests of Borneo and Sumatra in Indonesia and Malaysia. The name "orangutan" comes from the Malay words meaning "person of the forest."</p>
+          <p>Orangutans have distinctive reddish-brown hair and very long, strong arms that can stretch up to 2 meters wide. Unlike other great apes, orangutans are mostly arboreal, which means they spend almost their entire lives high up in the trees. They build new sleeping nests out of leaves and branches every night.</p>
+          <p>Their diet consists mainly of wild fruits such as durians and figs, along with leaves, bark, and insects. Orangutans are usually solitary animals, except for mothers and their babies. A young orangutan stays with its mother for about seven years to learn how to find food and survive in the forest.</p>
+        `,
+        questions: [
+          {
+            level: "LOTS • Remembering",
+            question: "Where do orangutans naturally live?",
+            options: [
+              "A. In the deserts of Africa",
+              "B. In the rainforests of Borneo and Sumatra",
+              "C. In the mountains of Papua",
+              "D. In the grasslands of Australia"
+            ],
+            answer: 1,
+            explanation: "Paragraf pertama menyebutkan bahwa orangutan berasal dari hutan hujan tropis Kalimantan (Borneo) dan Sumatra."
+          },
+          {
+            level: "LOTS • Remembering",
+            question: "What is the main food of orangutans?",
+            options: [
+              "A. Small fish and crabs",
+              "B. Wild fruits like durians and figs",
+              "C. Grass and bamboo shoots",
+              "D. Wild deer and birds"
+            ],
+            answer: 1,
+            explanation: "Paragraf ketiga menyatakan: 'Their diet consists mainly of wild fruits such as durians and figs...'"
+          },
+          {
+            level: "MOTS • Understanding",
+            question: "What does the word 'arboreal' in paragraph 2 mean?",
+            options: [
+              "A. Living mostly in trees",
+              "B. Swimming fast in rivers",
+              "C. Hunting animals at night",
+              "D. Living in large groups"
+            ],
+            answer: 0,
+            explanation: "Teks menjelaskan langsung artinya: 'mostly arboreal, which means they spend almost their entire lives high up in the trees.'"
+          },
+          {
+            level: "MOTS • Applying",
+            question: "How long does a young orangutan stay with its mother?",
+            options: [
+              "A. About two years",
+              "B. About four years",
+              "C. About seven years",
+              "D. About ten years"
+            ],
+            answer: 2,
+            explanation: "Pada kalimat terakhir tertulis: 'A young orangutan stays with its mother for about seven years to learn how to find food and survive...'"
+          },
+          {
+            level: "HOTS • Analyzing",
+            question: "Which characteristic distinguishes orangutans from other great apes according to the text?",
+            options: [
+              "A. They live in big noisy groups every day.",
+              "B. They spend almost their whole lives in trees and are mostly solitary.",
+              "C. They have short arms and black fur.",
+              "D. They use the same nest for many years."
+            ],
+            answer: 1,
+            explanation: "Teks menyebutkan bahwa berbeda dari kera besar lainnya, orangutan bersifat arboreal (hidup di pohon) dan penyendiri (solitary), serta membuat sarang baru setiap malam."
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "Text 3: Volcanoes",
+        wordCount: "176 words",
+        tadabbur: "Gunung berapi menyuburkan tanah di sekitarnya. Di balik dahsyatnya kekuatan alam, Allah SWT menyimpan manfaat besar bagi kehidupan manusia.",
+        svgIllustration: `
+          <svg viewBox="0 0 400 130" style="max-height:125px" xmlns="http://www.w3.org/2000/svg">
+            <rect width="400" height="130" fill="#EFF6FF"/>
+            <!-- Smoke / Ash -->
+            <circle cx="200" cy="24" r="14" fill="#94A3B8" opacity="0.8"/>
+            <circle cx="215" cy="18" r="11" fill="#CBD5E1" opacity="0.8"/>
+            <circle cx="185" cy="19" r="10" fill="#64748B" opacity="0.8"/>
+            <!-- Volcano Cone -->
+            <polygon points="100,120 182,38 218,38 300,120" fill="#334155"/>
+            <!-- Lava -->
+            <polygon points="182,38 218,38 228,62 208,52 200,68 190,50 172,62" fill="#EF4444"/>
+            <path d="M195,45 L185,85 M206,45 L218,80" stroke="#F97316" stroke-width="4" stroke-linecap="round"/>
+            <text x="12" y="22" font-size="12" font-weight="bold" fill="#1E3A8A">Volcanoes • Earth's Geological Wonder</text>
+          </svg>
+        `,
+        passage: `
+          <p><strong>Volcanoes</strong> are openings in the Earth's crust that allow hot magma, volcanic ash, and gases to escape from deep beneath the surface. They are usually formed where tectonic plates meet or move apart.</p>
+          <p>Inside the Earth, extreme heat melts rocks into a thick liquid called magma. When pressure builds up inside a magma chamber, the magma rises through a central vent and erupts onto the surface. Once magma reaches the Earth's surface, scientists call it lava. Volcanic eruptions can also release clouds of ash and dangerous gases into the atmosphere.</p>
+          <p>Scientists classify volcanoes into three main categories: active, dormant, and extinct. Active volcanoes erupt regularly, dormant volcanoes are quiet now but may erupt again, and extinct volcanoes will not erupt anymore. Although eruptions can be destructive, volcanic ash makes surrounding soil very fertile for farming.</p>
+        `,
+        questions: [
+          {
+            level: "LOTS • Remembering",
+            question: "What do scientists call magma once it reaches the Earth's surface?",
+            options: [
+              "A. Crust",
+              "B. Lava",
+              "C. Tectonic plate",
+              "D. Ash cloud"
+            ],
+            answer: 1,
+            explanation: "Paragraf kedua menyebutkan: 'Once magma reaches the Earth's surface, scientists call it lava.'"
+          },
+          {
+            level: "LOTS • Remembering",
+            question: "What are the three categories of volcanoes mentioned in the text?",
+            options: [
+              "A. Big, medium, and small",
+              "B. Hot, warm, and cold",
+              "C. Active, dormant, and extinct",
+              "D. Rocky, sandy, and muddy"
+            ],
+            answer: 2,
+            explanation: "Paragraf ketiga menyatakan: 'Scientists classify volcanoes into three main categories: active, dormant, and extinct.'"
+          },
+          {
+            level: "MOTS • Understanding",
+            question: "What causes magma to rise and erupt onto the Earth's surface?",
+            options: [
+              "A. Heavy rain filling the crater",
+              "B. Strong winds blowing over the mountain",
+              "C. Pressure building up inside a magma chamber",
+              "D. Cold temperatures freezing the rocks"
+            ],
+            answer: 2,
+            explanation: "Teks menjelaskan: 'When pressure builds up inside a magma chamber, the magma rises through a central vent and erupts onto the surface.'"
+          },
+          {
+            level: "MOTS • Applying",
+            question: "If a volcano is not erupting right now, but scientists believe it could erupt in the future, how is it classified?",
+            options: [
+              "A. Extinct volcano",
+              "B. Dormant volcano",
+              "C. Artificial volcano",
+              "D. Underwater volcano"
+            ],
+            answer: 1,
+            explanation: "Gunung berapi yang sedang tenang namun berpotensi meletus kembali disebut 'dormant volcanoes'."
+          },
+          {
+            level: "HOTS • Analyzing",
+            question: "What positive impact of volcanoes is stated in the passage?",
+            options: [
+              "A. They prevent earthquakes around the world.",
+              "B. Volcanic ash makes nearby soil very fertile for agriculture.",
+              "C. They cool down the Earth's atmosphere permanently.",
+              "D. Lava turns directly into clean drinking water."
+            ],
+            answer: 1,
+            explanation: "Kalimat terakhir menjelaskan dampak positifnya: 'volcanic ash makes surrounding soil very fertile for farming' (farming = agriculture)."
+          }
+        ]
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * STATE APLIKASI
+     * ============================================================================
+     */
+    let appState = {
+      studentName: "",
+      studentClass: "",
+      attendanceNumber: "",
+      currentTextIndex: 0,
+      currentQuestionIndex: 0,
+      userAnswers: [
+        [null, null, null, null, null],
+        [null, null, null, null, null],
+        [null, null, null, null, null]
+      ],
+      isSubmittedToSheet: false
+    };
+
+    /**
+     * ============================================================================
+     * NAVIGASI HALAMAN & PROGRESS BAR
+     * ============================================================================
+     */
+    function goToSection(sectionId, stepNumber) {
+      document.querySelectorAll(".page-section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(sectionId).classList.add("active");
+
+      const header = document.getElementById("topHeader");
+      header.style.display = (sectionId === "section-home") ? "none" : "block";
+
+      const progressPercent = Math.round((stepNumber / 6) * 100);
+      document.getElementById("mainProgressBar").style.width = `${progressPercent}%`;
+
+      for (let i = 1; i <= 6; i++) {
+        const dot = document.getElementById(`stepLabel${i}`);
+        if (dot) {
+          dot.classList.toggle("active", i <= stepNumber);
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /**
+     * ============================================================================
+     * 2. VALIDASI STUDENT IDENTITY & PENCEGAHAN DUPLIKASI
+     * ============================================================================
+     */
+    document.getElementById("identityForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const nameInput = document.getElementById("studentName");
+      const classInput = document.getElementById("studentClass");
+      const attendanceInput = document.getElementById("attendanceNumber");
+
+      let isValid = true;
+      if (!nameInput.value.trim()) {
+        nameInput.classList.add("is-invalid");
+        isValid = false;
+      } else {
+        nameInput.classList.remove("is-invalid");
+      }
+
+      if (!classInput.value) {
+        classInput.classList.add("is-invalid");
+        isValid = false;
+      } else {
+        classInput.classList.remove("is-invalid");
+      }
+
+      const attVal = parseInt(attendanceInput.value, 10);
+      if (!attVal || attVal < 1 || attVal > 50) {
+        attendanceInput.classList.add("is-invalid");
+        isValid = false;
+      } else {
+        attendanceInput.classList.remove("is-invalid");
+      }
+
+      if (!isValid) return;
+
+      appState.studentName = nameInput.value.trim();
+      appState.studentClass = classInput.value;
+      appState.attendanceNumber = attVal;
+
+      const submissionKey = `submitted_${appState.studentName.toLowerCase()}_${appState.studentClass}_${appState.attendanceNumber}`;
+      if (localStorage.getItem(submissionKey) === "true") {
+        appState.isSubmittedToSheet = true;
+        document.getElementById("duplicateWarning").classList.remove("d-none");
+      } else {
+        appState.isSubmittedToSheet = false;
+        document.getElementById("duplicateWarning").classList.add("d-none");
+      }
+
+      document.getElementById("navStudentInfo").textContent =
+        `${appState.studentName} (${appState.studentClass} - No. ${appState.attendanceNumber})`;
+
+      goToSection("section-objectives", 2);
+    });
+
+    /**
+     * ============================================================================
+     * 5 & 6. READING CORNER & INTERACTIVE QUIZ LOGIC
+     * ============================================================================
+     */
+    function startReadingCorner() {
+      goToSection("section-reading", 4);
+      selectText(appState.currentTextIndex);
+    }
+
+    function selectText(textIndex) {
+      appState.currentTextIndex = textIndex;
+      appState.currentQuestionIndex = 0;
+
+      for (let i = 0; i < 3; i++) {
+        const btn = document.getElementById(`topicBtn${i}`);
+        btn.classList.toggle("active", i === textIndex);
+      }
+
+      const textObj = READING_DATA[textIndex];
+      document.getElementById("readingTitle").textContent = textObj.title;
+      document.getElementById("readingWordCount").textContent = textObj.wordCount;
+      document.getElementById("readingIllustration").innerHTML = textObj.svgIllustration;
+      document.getElementById("readingContent").innerHTML = textObj.passage;
+      document.getElementById("readingTadabbur").textContent = textObj.tadabbur;
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const tIdx = appState.currentTextIndex;
+      const qIdx = appState.currentQuestionIndex;
+      const qObj = READING_DATA[tIdx].questions[qIdx];
+      const userAns = appState.userAnswers[tIdx][qIdx];
+
+      document.getElementById("quizQuestionCounter").textContent = `Question ${qIdx + 1} of 5`;
+      document.getElementById("questionLevelBadge").textContent = qObj.level;
+      document.getElementById("quizQuestionText").textContent = `${qIdx + 1}. ${qObj.question}`;
+
+      const optionsContainer = document.getElementById("quizOptions");
+      optionsContainer.innerHTML = "";
+
+      qObj.options.forEach((optText, optIndex) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-option-btn";
+        btn.textContent = optText;
+
+        if (userAns !== null) {
+          btn.disabled = true;
+          if (optIndex === qObj.answer) {
+            btn.classList.add("correct");
+          } else if (optIndex === userAns && userAns !== qObj.answer) {
+            btn.classList.add("wrong");
+          }
+        } else {
+          btn.onclick = () => handleAnswer(optIndex);
+        }
+
+        optionsContainer.appendChild(btn);
+      });
+
+      const feedbackBox = document.getElementById("instantFeedbackBox");
+      const nextBtn = document.getElementById("nextQuestionBtn");
+
+      if (userAns !== null) {
+        showFeedback(userAns === qObj.answer, qObj.explanation);
+        if (qIdx < 4) {
+          nextBtn.classList.remove("d-none");
+          nextBtn.innerHTML = `Next Question <i class="bi bi-chevron-right"></i>`;
+        } else if (tIdx < 2) {
+          nextBtn.classList.remove("d-none");
+          nextBtn.innerHTML = `Next Text <i class="bi bi-arrow-right-circle"></i>`;
+        } else {
+          nextBtn.classList.add("d-none");
+        }
+      } else {
+        feedbackBox.classList.add("d-none");
+        nextBtn.classList.add("d-none");
+      }
+
+      document.getElementById("prevQuestionBtn").disabled = (qIdx === 0);
+      updateCompletionStatus();
+    }
+
+    function handleAnswer(selectedOptionIndex) {
+      const tIdx = appState.currentTextIndex;
+      const qIdx = appState.currentQuestionIndex;
+
+      appState.userAnswers[tIdx][qIdx] = selectedOptionIndex;
+      updateLiveScore();
+      renderQuestion();
+    }
+
+    function showFeedback(isCorrect, explanation) {
+      const feedbackBox = document.getElementById("instantFeedbackBox");
+      const titleEl = document.getElementById("feedbackTitle");
+      const expEl = document.getElementById("feedbackExplanation");
+      const motEl = document.getElementById("feedbackMotivation");
+
+      feedbackBox.classList.remove("d-none", "alert-success", "alert-danger", "border", "border-success", "border-danger");
+
+      if (isCorrect) {
+        feedbackBox.classList.add("alert", "alert-success", "border", "border-success");
+        titleEl.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i> Excellent! Your answer is CORRECT!`;
+        motEl.textContent = "MasyaAllah, ketelitianmu membaca sangat bagus! Pertahankan!";
+      } else {
+        feedbackBox.classList.add("alert", "alert-danger", "border", "border-danger");
+        titleEl.innerHTML = `<i class="bi bi-x-circle-fill me-1"></i> Not Quite Right!`;
+        motEl.textContent = "Jangan menyerah! Perhatikan kata kunci pada bacaan di sebelah kiri.";
+      }
+
+      expEl.textContent = explanation;
+    }
+
+    function prevQuestion() {
+      if (appState.currentQuestionIndex > 0) {
+        appState.currentQuestionIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (appState.currentQuestionIndex < 4) {
+        appState.currentQuestionIndex++;
+        renderQuestion();
+      } else if (appState.currentTextIndex < 2) {
+        selectText(appState.currentTextIndex + 1);
+      }
+    }
+
+    function updateLiveScore() {
+      const { finalScore } = calculateScores();
+      document.getElementById("liveScore").textContent = finalScore;
+    }
+
+    function updateCompletionStatus() {
+      let allDone = true;
+
+      for (let t = 0; t < 3; t++) {
+        const answeredCount = appState.userAnswers[t].filter(ans => ans !== null).length;
+        const statusBadge = document.getElementById(`statusText${t}`);
+        if (answeredCount === 5) {
+          statusBadge.textContent = "Done ✓";
+          statusBadge.className = "badge bg-warning text-dark ms-1";
+        } else {
+          statusBadge.textContent = `${answeredCount}/5`;
+          statusBadge.className = "badge bg-light text-dark ms-1";
+          allDone = false;
+        }
+      }
+
+      document.getElementById("finishAllQuizzesBtn").disabled = !allDone;
+    }
+
+    /**
+     * ============================================================================
+     * 8. PERHITUNGAN NILAI AKHIR (SKALA 0-100)
+     * ============================================================================
+     */
+    function calculateScores() {
+      let totalCorrect = 0;
+      let perTextCorrect = [0, 0, 0];
+
+      for (let t = 0; t < 3; t++) {
+        for (let q = 0; q < 5; q++) {
+          if (appState.userAnswers[t][q] === READING_DATA[t].questions[q].answer) {
+            totalCorrect++;
+            perTextCorrect[t]++;
+          }
+        }
+      }
+
+      const totalQuestions = 15;
+      const totalWrong = totalQuestions - totalCorrect;
+      const finalScore = Math.round((totalCorrect / totalQuestions) * 100);
+
+      return { totalCorrect, totalWrong, finalScore, perTextCorrect };
+    }
+
+    function goToFinalScore() {
+      const { totalCorrect, totalWrong, finalScore, perTextCorrect } = calculateScores();
+
+      document.getElementById("resName").textContent = appState.studentName;
+      document.getElementById("resClass").textContent = appState.studentClass;
+      document.getElementById("resAttendance").textContent = appState.attendanceNumber;
+      document.getElementById("resFinalScore").textContent = finalScore;
+      document.getElementById("resCorrect").textContent = totalCorrect;
+      document.getElementById("resWrong").textContent = totalWrong;
+      document.getElementById("resPerText").textContent = `${perTextCorrect[0]}/5 • ${perTextCorrect[1]}/5 • ${perTextCorrect[2]}/5`;
+
+      let predicate = "";
+      let motivation = "";
+
+      if (finalScore >= 90) {
+        predicate = "Predikat: A (Mumtaz / Excellent)";
+        motivation = "Alhamdulillah! Pemahamanmu terhadap Report Text sangat luar biasa. Teruslah menjelajahi ilmu pengetahuan!";
+      } else if (finalScore >= 80) {
+        predicate = "Predikat: B (Jayyid Jiddan / Very Good)";
+        motivation = "Kerja bagus! Kamu sudah mampu menemukan sebagian besar informasi rinci dalam teks dengan tepat.";
+      } else if (finalScore >= 70) {
+        predicate = "Predikat: C (Jayyid / Good)";
+        motivation = "Cukup baik! Terus berlatih membaca kosakata ilmiah bahasa Inggris agar semakin mahir.";
+      } else {
+        predicate = "Predikat: D (Needs Improvement)";
+        motivation = "Tetap semangat belajar! Coba baca kembali teks dengan perlahan dan perhatikan kata kunci setiap soal.";
+      }
+
+      document.getElementById("resPredicate").textContent = predicate;
+      document.getElementById("resMotivation").textContent = motivation;
+
+      goToSection("section-score", 5);
+    }
+
+    /**
+     * ============================================================================
+     * 9. LEARNING REFLECTION & PENGIRIMAN DATA KE GOOGLE SPREADSHEET
+     * ============================================================================
+     */
+    document.getElementById("reflectionForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const refLearned = document.getElementById("refLearned").value.trim();
+      const refEasy = document.getElementById("refEasy").value.trim();
+      const refDifficulties = document.getElementById("refDifficulties").value.trim();
+      const refConfidence = document.getElementById("refConfidence").value;
+      const submitAlert = document.getElementById("submitAlert");
+
+      if (!refLearned || !refEasy || !refDifficulties || !refConfidence) {
+        submitAlert.className = "alert alert-danger";
+        submitAlert.innerHTML = `<i class="bi bi-exclamation-circle-fill me-1"></i> Mohon lengkapi semua pertanyaan refleksi terlebih dahulu.`;
+        submitAlert.classList.remove("d-none");
+        return;
+      }
+
+      const submitBtn = document.getElementById("submitFinalBtn");
+      const submissionKey = `submitted_${appState.studentName.toLowerCase()}_${appState.studentClass}_${appState.attendanceNumber}`;
+
+      if (localStorage.getItem(submissionKey) === "true" || appState.isSubmittedToSheet) {
+        submitAlert.className = "alert alert-warning";
+        submitAlert.innerHTML = `<i class="bi bi-info-circle-fill me-1"></i> Data hasil belajarmu sudah tersimpan sebelumnya. Terima kasih telah belajar hari ini!`;
+        submitAlert.classList.remove("d-none");
+        return;
+      }
+
+      const { totalCorrect, totalWrong, finalScore, perTextCorrect } = calculateScores();
+
+      const letters = ["A", "B", "C", "D"];
+      const formattedAnswers = appState.userAnswers.map((textAns, idx) => {
+        const ansStr = textAns.map(a => (a !== null ? letters[a] : "-")).join(",");
+        return `T${idx + 1}[${ansStr}]`;
+      }).join(" | ");
+
+      const payload = {
+        sheetId: CONFIG.GOOGLE_SHEET_ID,
+        studentName: appState.studentName,
+        studentClass: appState.studentClass,
+        attendanceNumber: appState.attendanceNumber,
+        answersSummary: formattedAnswers,
+        scoreText1: `${perTextCorrect[0]}/5`,
+        scoreText2: `${perTextCorrect[1]}/5`,
+        scoreText3: `${perTextCorrect[2]}/5`,
+        totalCorrect: totalCorrect,
+        totalWrong: totalWrong,
+        finalScore: finalScore,
+        refLearned: refLearned,
+        refEasy: refEasy,
+        refDifficulties: refDifficulties,
+        refConfidence: refConfidence,
+        submissionDate: new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" })
+      };
+
+      if (CONFIG.GOOGLE_SCRIPT_URL.includes("PASTE_YOUR")) {
+        submitAlert.className = "alert alert-info";
+        submitAlert.innerHTML = `<strong>Mode Simulasi Lokal:</strong> Konfigurasi <code>GOOGLE_SCRIPT_URL</code> belum diisi di dalam kode, sehingga data ditampilkan secara lokal. Final Score kamu: <strong>${finalScore}</strong>.`;
+        submitAlert.classList.remove("d-none");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span>Sending to Google Sheet...`;
+
+      try {
+        await fetch(CONFIG.GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        localStorage.setItem(submissionKey, "true");
+        appState.isSubmittedToSheet = true;
+
+        submitAlert.className = "alert alert-success";
+        submitAlert.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i> <strong>Alhamdulillah!</strong> Seluruh hasil kuis dan refleksimu berhasil disimpan ke Google Spreadsheet guru.`;
+        submitAlert.classList.remove("d-none");
+        submitBtn.innerHTML = `<i class="bi bi-check2-all me-2"></i> Submitted`;
+      } catch (error) {
+        submitAlert.className = "alert alert-danger";
+        submitAlert.innerHTML = `<i class="bi bi-exclamation-octagon-fill me-1"></i> Gagal mengirim data. Periksa koneksi internetmu lalu coba lagi.`;
+        submitAlert.classList.remove("d-none");
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = `<i class="bi bi-cloud-arrow-up-fill me-2"></i> Submit All Results`;
+      }
+    });
+
+    function copyGasCode() {
+      const codeText = document.getElementById("gasCodeSnippet").textContent;
+      navigator.clipboard.writeText(codeText).then(() => {
+        const btn = event.currentTarget;
+        const origHtml = btn.innerHTML;
+        btn.innerHTML = `<i class="bi bi-check2"></i> Copied!`;
+        setTimeout(() => { btn.innerHTML = origHtml; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
